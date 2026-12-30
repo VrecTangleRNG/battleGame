@@ -4,13 +4,11 @@
 #include "utils.h"
 
 #define STATES \
-    X(gameplay, gmpl)
+    X(gameplay, GPLY)
 
 typedef struct {
     int1 status;
-    // State to be pushed/poped by array index or code
-    int1 index;
-    char code[4];
+    int1 code;
 } StateSignal;
 
 typedef struct {
@@ -20,9 +18,29 @@ typedef struct {
     void        (*pause)(void);
     void        (*resume)(void);
     void        (*exit)(void);
-    char        code[4];
+    int1        code;
 } State;
 
-extern const State states[];
+#define ENTER(name) void name##Enter(void)
+#define UPDATE(name) StateSignal name##Update(float dt)
+#define DRAW(name) void name##Draw(void)
+#define PAUSE(name) void name##Pause(void)
+#define RESUME(name) void name##Resume(void)
+#define EXIT(name) void name##Exit(void)
+
+// Each state's function declarations
+#define X(name, code) ENTER(name); UPDATE(name); DRAW(name); PAUSE(name); RESUME(name); EXIT(name);
+STATES
+#undef X
+
+// Assign index code to each state
+#define X(name, code) code,
+typedef enum {
+    STATES
+    SCOUNT
+} StateCode;
+#undef X
+
+extern const State stateList[SCOUNT];
 
 #endif

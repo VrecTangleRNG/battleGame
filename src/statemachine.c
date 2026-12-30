@@ -3,6 +3,7 @@
 #include "datastructure.h"
 #include "raylib.h"
 #include "statemachine.h"
+#include "utils.h"
 
 static Deque *stateStack = NULL;
 

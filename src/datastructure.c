@@ -57,3 +57,16 @@ void *PopRear(Deque *dq) {
     dq->count--;
     return valueptr;
 }
+
+void *GetHeadValue(Deque *dq) {
+    return dq->front->valueptr;
+}
+
+void *GetTailValue(Deque *dq) {
+    return dq->rear->valueptr;
+}
+
+// TODO
+void DeleteDeque(Deque *dq) {
+    return;
+}

@@ -20,5 +20,8 @@ int1 PushFront(Deque *dq, void *valueptr);
 int1 PushBack(Deque *dq, void *valueptr);
 void *PopFront(Deque *dq);
 void *PopRear(Deque *dq);
+void *GetHeadValue(Deque *dq);
+void *GetTailValue(Deque *dq);
+void DeleteDeque(Deque *dq);            // TODO: Don't forget to clean the memory
 
 #endif

@@ -9,5 +9,4 @@ BUILDDIR	= ./build
 TARGET		= $(BUILDDIR)/cg
 
 $(TARGET) : 
-	@echo $(SRC)
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) -I $(INCLUDEDIR) -L $(LIBDIR) $(LIBS)

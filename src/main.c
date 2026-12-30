@@ -6,7 +6,11 @@ int main(void) {
     InitWindow(960, 540, "Card Battler Game");
     SetTargetFPS(60);
 
-    while (RunStateMachine(GetFrameTime())) {}
+    StartFromState(GPLY);
+    while (true) {
+        bool isRunning = RunStateMachine(GetFrameTime());
+        if (!isRunning) break;
+    }
 
     CloseWindow();
     return 0;

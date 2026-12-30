@@ -23,5 +23,7 @@ void *PopRear(Deque *dq);
 void *GetHeadValue(Deque *dq);
 void *GetTailValue(Deque *dq);
 void DeleteDeque(Deque *dq);            // TODO: Don't forget to clean the memory
+#define ForEach(deque, item) for (DLL *(item) = deque->front; item != NULL; item = item->next)
+#define RevForEach(deque, item) for (DLL *(item) = deque->rear; item != NULL; item = item->prev)
 
 #endif

@@ -14,11 +14,30 @@ void StartFromState(int1 stateIndex) {
 }
 
 int1 RunStateMachine(float dt) {
-    // TODO: Place logic functions here
+    StateSignal controller;
+    State *current = NULL;
+    bool isFirst = true;
 
-    // TODO: Place drawing functions here
+    // Update
+    ForEach (stateStack, item) {
+        current = item->valueptr;
+        if (isFirst) {
+            isFirst = false;
+            controller = current->update(dt);
+        }
+        else current->update(dt);
+    }
+
+    // Draw
     BeginDrawing();
+    RevForEach(stateStack, item) {
+        ((State *)item->valueptr)->draw();
+    }
     EndDrawing();
+
+    // Stack controller
+    if (controller.status -= 2) PopState();
+    if (controller.status -= 1) PushState(controller.index);
     return 1;
 }
 

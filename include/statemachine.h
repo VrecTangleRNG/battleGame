@@ -8,7 +8,7 @@
 
 typedef struct {
     int1 status;
-    int1 code;
+    int1 index;
 } StateSignal;
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     void        (*pause)(void);
     void        (*resume)(void);
     void        (*exit)(void);
-    int1        code;
+    int1        index;
 } State;
 
 #define ENTER(name) void name##Enter(void)
@@ -29,16 +29,16 @@ typedef struct {
 #define EXIT(name) void name##Exit(void)
 
 // Each state's function declarations
-#define X(name, code) ENTER(name); UPDATE(name); DRAW(name); PAUSE(name); RESUME(name); EXIT(name);
+#define X(name, index) ENTER(name); UPDATE(name); DRAW(name); PAUSE(name); RESUME(name); EXIT(name);
 STATES
 #undef X
 
-// Assign index code to each state
-#define X(name, code) code,
+// Assign index to each state
+#define X(name, index) index,
 typedef enum {
     STATES
     SCOUNT
-} StateCode;
+} StateIndex;
 #undef X
 
 extern State stateList[SCOUNT];
